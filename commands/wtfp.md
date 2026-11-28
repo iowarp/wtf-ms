@@ -101,9 +101,6 @@ for R in "$C" ".claude"; do
   fi
   [ -f "$R/commands/wtfp/new-paper.md" ] && echo "LEGACY ($R): commands/wtfp tree present"
 done
-# Clio Coder: explicit CLIO_CODER_CONFIG_DIR (non-blank, ~ expanded), else ~/.config/clio-coder
-K="$(printf '%s' "${CLIO_CODER_CONFIG_DIR:-}" | tr -d '[:space:]')"; [ -n "$K" ] || K="$HOME/.config/clio-coder"; K="${K/#\~/$HOME}"
-for D in wtf-p wtfp; do [ -f "$K/extensions/$D/clio-coder-extension.yaml" ] && echo "CLIO: extension source present at extensions/$D, activation unverified ($(grep '^version:' "$K/extensions/$D/clio-coder-extension.yaml"))"; done
 ```
 
 Interpret:
@@ -114,9 +111,7 @@ Interpret:
 - **Nothing found** → Route: handoff (it is plain text and stays valid). Suggest, without running it:
   ```
   npx --yes --package=wtf-p@0.6.0-rc.2 -- wtf-p install claude
-  npx --yes --package=wtf-p@0.6.0-rc.2 -- wtf-p install clio
   ```
-- **CLIO present** → mention that the same handoff blocks paste into `/wtfp:new-paper` inside Clio Coder.
 
 ## 7. Write the Handoff (wtf-p 0.6)
 

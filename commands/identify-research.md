@@ -22,7 +22,7 @@ Initialize a new material science research project through a deep guided intervi
 
 **Orchestrator role:** Check preconditions, detect existing research context, run the whole researcher interview (foundation, profile, and Socratic drilling), spawn the wtfms-research-explorer agent for synthesis, present its candidate prompts, collect the choice, resume the agent to write the files, verify, record.
 
-**Why the interview lives here:** Subagents cannot prompt the user on any host (Claude Code strips AskUserQuestion from subagents; Clio forbids ask_user in agent recipes). The orchestrator owns every question. The agent gets a fresh context window for the reasoning that benefits from it: turning the transcript into sharp, calibrated candidate prompts.
+**Why the interview lives here:** Subagents cannot prompt the user on any host (Claude Code strips AskUserQuestion from subagents). The orchestrator owns every question. The agent gets a fresh context window for the reasoning that benefits from it: turning the transcript into sharp, calibrated candidate prompts.
 </objective>
 
 <context>

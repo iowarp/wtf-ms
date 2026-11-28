@@ -154,17 +154,7 @@ Requires `python3` (3.10+ preferred) on the PATH; if it is missing the checks ar
 
 You never re-answer questions you already answered during research planning.
 
-> **Requires wtf-p**: `npx --yes --package=wtf-p@next -- wtf-p install claude` (or `clio`).
-
-## Clio Coder
-
-The same workflow ships as a hand-written [Clio Coder](https://github.com/iowarp/clio-coder) extension in [`clio/`](clio/README.md): the 17 `/wtfMS:*` prompts, six agent recipes, bound skills, a v4 execute-and-verify fleet, and the references, templates, and guardrail scripts as extension resources. Interviews run through Clio's `ask_user`, agents run through `dispatch`, and the same git policy applies. Clio has no web search tool, so literature work there is built from supplied papers plus researcher-provided URLs.
-
-```bash
-clio-coder extensions install ./clio --user        # requires Clio Coder >= 0.4.6
-```
-
-Install wtf-p's Clio extension beside it for the paper handoff. See [clio/README.md](clio/README.md).
+> **Requires wtf-p**: `npx --yes --package=wtf-p@next -- wtf-p install claude`.
 
 ## Installation (Claude Code)
 
@@ -217,7 +207,7 @@ Agent (heavy work, fresh context window, never asks the user)
 
 **Key design principles**
 
-- **Interviews live in the command.** Subagents cannot prompt the user on any host (Claude Code strips `AskUserQuestion` from subagents; Clio Coder forbids `ask_user` in agent recipes). Every question is asked by the orchestrator; agents return structured checkpoints when they need a decision.
+- **Interviews live in the command.** Subagents cannot prompt the user on any host (Claude Code strips `AskUserQuestion` from subagents). Every question is asked by the orchestrator; agents return structured checkpoints when they need a decision.
 - **Fresh context per agent.** Complex reasoning (literature synthesis, feasibility, protocol generation) happens at peak quality, unaffected by earlier conversation history.
 - **Self-report is not completion.** A task is marked complete only after the orchestrator lists the output directory and reads the summary back.
 - **Version control is the researcher's.** wtf-MS never runs `git init` and commits only when asked to in config.
